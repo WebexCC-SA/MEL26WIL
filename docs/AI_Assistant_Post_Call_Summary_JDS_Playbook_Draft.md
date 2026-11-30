@@ -71,8 +71,7 @@ flowchart TD
 
 The implementation uses the customer's enabled AI Assistant capabilities, including:
 
-- Topic Analytics;
-- post-call summaries;
+- Post-Call Summaries;
 - AI-proposed wrap-up codes; and
 - Real-Time Transcription where enabled and available.
 
