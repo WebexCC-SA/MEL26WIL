@@ -40,7 +40,7 @@ For each eligible completed interaction, the solution produces one of two JDS ev
 
 The event contains the post-call summary fields, chosen wrap-up code, suggested wrap-up codes, comparison result and agent-facing display metadata.
 
-## Architecture
+## Architecture - High-level
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px"}, "flowchart": {"nodeSpacing": 35, "rankSpacing": 50}}}%%
