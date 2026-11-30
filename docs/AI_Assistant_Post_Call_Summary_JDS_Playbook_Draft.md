@@ -42,32 +42,28 @@ The event contains the post-call summary fields, chosen wrap-up code, suggested 
 
 ## Architecture
 
+```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px"}, "flowchart": {"nodeSpacing": 35, "rankSpacing": 50}}}%%
 flowchart TD
     A[Interaction ends] --> B[Main flow invokes subflow]
-
     B --> C[Retrieve generated summary]
     C --> D{Summary available?}
     D -->|No| E[Wait 30 seconds and retry]
     E --> C
     D -->|Yes| F[Search task details]
-
     F --> G{Wrap-up available?}
     G -->|No| H[Wait 90 seconds and retry]
     H --> F
     G -->|Yes| I[Parse summary and proposed wrap codes]
-
     I --> J[Compare selected and suggested codes]
     J --> K{Match?}
-
     K -->|Yes| L[Set match event variables]
     K -->|No| M[Set no-match event variables]
-
     L --> N[Post event to JDS]
     M --> N
-
     N --> O[JDS widget displays event]
     N --> P[Postman/Bruno extracts events for validation]
+```
 
 ## Components
 
