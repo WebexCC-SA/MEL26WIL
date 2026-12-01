@@ -79,7 +79,7 @@ The AI service produces the post-call summary and the `proposedWrapUpCodes` arra
 
 ### Flow Builder subflow
 
-The current operational contract maps the Webex Contact Center `taskId` from the main flow into the post-call subflow. The subflow uses that ID to retrieve the task and summary data. Earlier flow exports contain additional input definitions such as `phoneNum` and `agentId`; these should be reviewed when adapting the export, but the current main-flow mapping is based on `taskId`.
+The current operational contract maps the Webex Contact Center `taskId` from the main flow into the post-call subflow. The subflow uses that ID to retrieve the task and summary data.
 
 ### Search API
 
@@ -477,8 +477,6 @@ Credentials and tenant-specific values must be removed or replaced before the ar
 
 - Add the final architecture diagram or screenshot.
 - Confirm the final Agent Desktop layout export.
-- Add customer-approved screenshots of the match and no-match JDS cards.
-- Add the agreed validation period and success thresholds.
-- Add a redacted example of a successful JDS response.
 - Confirm the final Postman and Bruno collection names.
 - Remove all live tokens, organisation IDs, workspace IDs and customer-identifying data from distributable artifacts.
+- Upload Template Flows 
