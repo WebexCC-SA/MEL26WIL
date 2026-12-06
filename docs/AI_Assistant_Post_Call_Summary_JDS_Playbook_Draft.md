@@ -15,6 +15,12 @@ The implementation also includes Postman and Bruno utilities for validation, inv
 
 The design deliberately measures customer-specific equivalency rather than assuming that the primary value is time saved. It creates an evidence path for accuracy, consistency and scalability.
 
+In this environment, AI Assistant produces a post-call summary and proposed wrap-up codes after the interaction ends. The suggested codes are recommendations; they are not automatically applied to the interaction. The agent still selects the final wrap-up code.  
+
+The information is also retrieved from separate services: the summary and proposed codes come from the Generated Summaries API, while the selected wrap-up code and final agent details come from the Search API. These results are asynchronous and may not be available immediately after the call. For transferred calls, the final wrap-up returned by Search may represent the last agent or queue rather than the earlier handling stage.  
+
+Because the customer had already optimised wrap-up activity, a simple “AI saves agent time” ROI case was not sufficient. The implementation therefore measures whether AI suggestions are equivalent to the codes agents actually select.
+
 ## Customer problem
 
 The customer had already invested in optimising wrap-up activity. A standard ROI argument based only on further after-call-work reduction was therefore difficult to prove.
