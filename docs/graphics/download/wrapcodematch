@@ -1,0 +1,60 @@
+export const handle = async (request, response) => {
+  const selected = String(request.inputs.selected || "")
+    .trim()
+    .toLowerCase();
+
+  let suggested = request.inputs.suggested || [];
+
+  // Support either a JSON array or a JSON string
+  if (typeof suggested === "string") {
+    try {
+      suggested = JSON.parse(suggested);
+    } catch {
+      suggested = [];
+    }
+  }
+
+  if (!Array.isArray(suggested)) {
+    suggested = [];
+  }
+
+  const codes = suggested
+    .map(item => {
+      if (typeof item === "string") {
+        return item;
+      }
+
+      return (
+        item.code ||
+        item.name ||
+        item.wrapUpCode ||
+        item.wrapupCode ||
+        item.label ||
+        ""
+      );
+    })
+    .map(value => String(value).trim())
+    .filter(Boolean);
+
+  const normalizedCodes = codes.map(code => code.toLowerCase());
+
+  const matched =
+    selected !== "" &&
+    codes.length > 0 &&
+    normalizedCodes.includes(selected);
+
+  const indicator =
+    selected !== "" && codes.length > 0
+      ? matched
+        ? "✅ "
+        : "❌ "
+      : "";
+
+  response.data = {
+    text: codes.join(", "),
+    matched,
+    indicator
+  };
+
+  return response;
+};

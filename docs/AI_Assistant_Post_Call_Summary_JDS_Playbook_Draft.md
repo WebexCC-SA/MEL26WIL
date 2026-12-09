@@ -86,6 +86,9 @@ The AI service produces the post-call summary and the `proposedWrapUpCodes` arra
 ### Flow Builder subflow
 
 The current operational contract maps the Webex Contact Center `taskId` from the main flow into the post-call subflow. The subflow uses that ID to retrieve the task and summary data.
+<span style="color: red;">[Download Subflow]</span>[Here](MEL26WIL/docs/graphics/download/Copy_PostCallSummary_toJDS_October2026.json){: download="Copy_PostCallSummary_toJDS_October2026.json"}
+
+<span style="color: red;">[Download wrapcodematch function]</span>[Here](MEL26WIL/docs/graphics/download/wra pcodematch){: download="wrapcodematch.txt"}
 
 ### Search API
 
